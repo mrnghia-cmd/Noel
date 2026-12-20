@@ -1,0 +1,11 @@
+{
+  "name": "christmas-tree-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive 3D Christmas Tree Night-Light Diorama with live wooden name sign, multi-mode LEDs, and Christmas greeting card",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node build.mjs --serve"
+  }
+}

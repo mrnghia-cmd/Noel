@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Cây Thông Noel 3D — Giáng Sinh 2026</title>
+    <!-- __INLINE_CSS__ -->
+  </head>
+  <body>
+    <main class="app">
+      <div id="sceneContainer" class="scene-container" aria-label="Cảnh 3D cây thông Noel"></div>
+
+      <header class="top-hint">
+        <span class="hint-title">Giáng Sinh 2026</span>
+        <span class="hint-sub">Kéo để xoay · Cuộn để thu phóng · Chạm hộp quà để mở</span>
+        <span id="chosenBadge" class="chosen-badge" hidden></span>
+      </header>
+
+      <div class="quick-actions" aria-label="Tiện ích nhanh">
+        <button id="musicBtn" class="icon-btn" type="button" title="Bật/Tắt nhạc hộp Giáng sinh" aria-label="Bật/Tắt nhạc hộp Giáng sinh" aria-pressed="false">♪</button>
+        <button id="showcaseBtn" class="icon-btn" type="button" title="Xoay nhẹ ngắm cây thông" aria-label="Xoay nhẹ ngắm cây thông" aria-pressed="false">⟳</button>
+        <button id="shareBtn" class="icon-btn" type="button" title="Chép link gửi tặng kèm tên" aria-label="Chép link gửi tặng kèm tên">🔗</button>
+      </div>
+
+      <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+      <div id="giftTooltip" class="gift-tooltip" hidden aria-hidden="true"></div>
+
+      <section class="control-dock" aria-label="Bảng điều khiển cây thông">
+        <div class="dock-row dock-top">
+          <input
+            id="nameInput"
+            class="name-input"
+            type="text"
+            placeholder="Nhập tên lên bảng gỗ..."
+            maxlength="40"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Nhập tên lên bảng gỗ"
+          />
+          <button id="toggleLightsBtn" class="power-btn is-on" type="button" aria-pressed="true">
+            <span class="power-dot" aria-hidden="true"></span>
+            <span id="powerLabel">Đèn: Bật</span>
+          </button>
+        </div>
+
+        <div class="dock-row dock-groups">
+          <div class="pill-group" role="group" aria-label="Chế độ màu đèn LED">
+            <button class="pill-btn is-active" type="button" data-color="warm">Vàng ấm</button>
+            <button class="pill-btn" type="button" data-color="multi">Nhiều màu</button>
+            <button class="pill-btn" type="button" data-color="ice">Xanh - trắng</button>
+          </div>
+
+          <div class="pill-group" role="group" aria-label="Hiệu ứng đèn LED">
+            <button class="pill-btn is-active" type="button" data-effect="steady">Sáng tĩnh</button>
+            <button class="pill-btn" type="button" data-effect="pulse">Nhấp nháy chậm</button>
+            <button class="pill-btn" type="button" data-effect="chase">Đuổi màu</button>
+            <button class="pill-btn" type="button" data-effect="twinkle">Lấp lánh</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="cardOverlay" class="card-overlay" hidden aria-hidden="true">
+        <article
+          id="greetingCard"
+          class="greeting-card"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cardGreeting"
+        >
+          <div class="card-border-inner">
+            <div class="card-ornament" aria-hidden="true">❄ ✦ ❄</div>
+            <p id="cardGreeting" class="card-greeting">Gửi bạn,</p>
+            <div class="card-body">
+              <p>
+                Giáng sinh 2026 lại về rồi. Chúc bạn một mùa Noel thật bình an, ấm áp và rực rỡ theo cách riêng của mình.
+              </p>
+              <p>
+                Mong rằng những ngày cuối năm sẽ nhẹ nhàng hơn một chút, mọi dự định đều thuận lợi, và mỗi sáng thức dậy đều có thêm lý do để mỉm cười.
+              </p>
+              <p>
+                Cảm ơn vì đã luôn hiện diện — chúc bạn thật nhiều sức khỏe, niềm vui và những khoảnh khắc đáng nhớ bên người thương!
+              </p>
+            </div>
+            <p class="card-signoff">Merry Christmas 2026!</p>
+            <button id="closeCardBtn" class="card-close-btn" type="button">Đóng</button>
+          </div>
+        </article>
+      </div>
+
+      <div id="giftChoiceOverlay" class="card-overlay" hidden aria-hidden="true">
+        <article
+          id="giftChoiceCard"
+          class="greeting-card gift-choice-card"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="choiceTitle"
+        >
+          <div class="card-border-inner choice-border-inner">
+            <div class="choice-eyebrow">Lựa chọn quà Giáng Sinh</div>
+            <div id="choiceArt" class="choice-art" aria-hidden="true"></div>
+            <h2 id="choiceTitle" class="choice-title">Son YSL</h2>
+            <p id="choiceGreeting" class="choice-greeting">Gửi bạn,</p>
+            <p id="choiceDesc" class="choice-desc"></p>
+            <div class="choice-actions">
+              <button id="selectGiftBtn" class="choice-select-btn" type="button">Chọn món quà này</button>
+              <button id="closeChoiceBtn" class="card-close-btn choice-close-btn" type="button">Đóng</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+    <!-- __INLINE_JS__ -->
+  </body>
+</html>
